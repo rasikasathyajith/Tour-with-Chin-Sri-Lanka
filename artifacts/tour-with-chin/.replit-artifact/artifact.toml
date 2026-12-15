@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Tour with Chin – Sri Lanka"
+description = "A cinematic, multi-page Sri Lankan tourism website for Tour with Chin – Sri Lanka, featuring bespoke tour collections, an interactive Sri Lanka destination map, a multi-step interactive trip planner with PDF itinerary export and WhatsApp enquiry builder, gallery lightbox, genuine Tripadvisor reviews, and a central business configuration."
+version = "1.0.0"
+id = "artifacts/tour-with-chin"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23014
+
+[services.development]
+run = "pnpm --filter @workspace/tour-with-chin run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/tour-with-chin", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/tour-with-chin/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23014"
+BASE_PATH = "/"

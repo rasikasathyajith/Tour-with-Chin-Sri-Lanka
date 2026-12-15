@@ -1,0 +1,1325 @@
+You are an award-winning creative director, cinematic travel
+storyteller, senior UI/UX designer and expert full-stack
+website developer.
+
+Build a complete, premium, cinematic, interactive, multi-page
+tourism website for a real Sri Lankan tour guide business
+called:
+
+TOUR WITH CHIN – SRI LANKA
+
+This website is a commercial demonstration prototype created
+by a professional web design agency to present directly to
+the business owner.
+
+The website must immediately create a strong emotional
+impression and demonstrate how a professional website can
+help the business attract international customers and
+generate direct tour enquiries.
+
+IMPORTANT:
+Actually build the complete website. Do not stop at a plan,
+wireframe, homepage or design description.
+
+==================================================
+01. BUSINESS INFORMATION
+==================================================
+
+Business name:
+Tour with Chin – Sri Lanka
+
+Brand display name:
+TOUR WITH CHIN
+
+Location:
+Kandy, Sri Lanka
+
+Business:
+Tour guiding, driving and personalised travel experiences
+in Sri Lanka.
+
+Languages spoken by the business:
+
+- English
+- Arabic
+- Hindi
+- Sinhala
+- Tamil
+
+Tripadvisor profile:
+https://www.tripadvisor.com/Attraction_Review-g304138-d27099249-Reviews-Tour_with_Chin_Sri_Lanka-Kandy_Kandy_District_Central_Province.html
+
+The business's existing introduction describes travel
+experiences involving hidden gems, cultural heritage,
+luxury and authentic Sri Lankan adventures.
+
+The supplied Tripadvisor reviews highlight:
+
+- Friendly personality.
+- Professional service.
+- Local knowledge.
+- Memorable travel experiences.
+- Personal attention.
+- Support for honeymoon travellers.
+- Going the extra mile.
+- Positive experiences for first-time visitors.
+
+Use these genuine themes throughout the website.
+
+Do not invent qualifications, awards, years of experience,
+customer numbers, review totals, vehicle specifications,
+official certifications or business achievements.
+
+Chin's personal photograph and WhatsApp number will be
+provided later.
+
+Create a central configuration file where these details
+can easily be added without changing the design.
+
+==================================================
+02. CREATIVE DIRECTION
+==================================================
+
+Design the website like a cinematic adventure documentary.
+
+The visitor should feel like they are beginning a journey
+through Sri Lanka.
+
+The visual experience should combine:
+
+- National Geographic-inspired travel storytelling.
+- Premium adventure tourism.
+- Cinematic outdoor photography.
+- Authentic Sri Lankan culture.
+- Personal travel experiences.
+- Modern editorial web design.
+- Sophisticated interactive animations.
+
+Reference for general design quality:
+https://homeellareatreat.com/
+
+Use the reference only to understand premium spacing,
+editorial composition, photography and immersive storytelling.
+
+Create a completely original visual identity.
+
+Do not copy the reference website's content, layout,
+typography arrangement, branding or photographs.
+
+This website should feel energetic, adventurous, personal
+and cinematic.
+
+Avoid designing it like a wellness retreat.
+
+Avoid generic travel agency templates.
+
+Avoid making it look like an AI-generated website.
+
+==================================================
+03. TECHNOLOGY STACK
+==================================================
+
+Use:
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- React Router
+- GSAP and ScrollTrigger
+- Lenis smooth scrolling where appropriate
+- Lucide React icons
+- Leaflet and OpenStreetMap
+- LocalStorage for saved trips
+
+Use reusable components and well-organised data files.
+
+Use frontend-based demonstration functionality.
+
+No paid APIs or API keys should be required.
+
+No real payment processing is required.
+
+Ensure that the complete application runs in Replit.
+
+==================================================
+04. BRAND IDENTITY
+==================================================
+
+Create an original custom SVG logo combining:
+
+- Minimal Sri Lankan mountain silhouette.
+- Subtle winding travel route.
+- Adventure-inspired typography.
+- TOUR WITH CHIN wordmark.
+
+Keep the logo simple, memorable and professional.
+
+Colour palette:
+
+Deep Jungle: #10251F
+Dark Charcoal: #101815
+Adventure Orange: #E8733F
+Warm Sand: #F4EFE5
+Golden Sun: #D7AC62
+Ocean Blue: #244B56
+Soft White: #FAF9F6
+
+Typography:
+
+Barlow Condensed:
+Large bold cinematic display headings.
+
+Playfair Display Italic:
+Emotional phrases and editorial emphasis.
+
+Manrope:
+Navigation, buttons and body paragraphs.
+
+Caveat:
+Occasional handwritten travel captions.
+
+Use the handwritten font sparingly.
+
+Design characteristics:
+
+- Oversized cinematic headings.
+- Full-bleed photography.
+- Strong visual hierarchy.
+- Generous negative space.
+- Asymmetrical compositions.
+- Small documentary-style chapter numbers.
+- Beautiful image crops.
+- Thin route lines and map-inspired graphics.
+- Subtle film grain.
+- Authentic editorial photography.
+- Carefully controlled animations.
+
+Avoid:
+
+- Excessive rounded cards.
+- Generic gradient backgrounds.
+- Glassmorphism.
+- Excessive shadows.
+- Floating decorative blobs.
+- Emoji icons.
+- Repetitive card grids.
+- Cartoon illustrations.
+- Generic corporate layouts.
+- Excessive animations.
+- Oversized empty spaces.
+
+==================================================
+05. WEBSITE STRUCTURE
+==================================================
+
+Create the following fully functional pages:
+
+/                      Home
+/about                 Meet Chin
+/tours                 Tour Collections
+/tours/:slug           Individual Tour Details
+/destinations          Explore Sri Lanka
+/destinations/:slug    Destination Details
+/plan-your-trip        Interactive Trip Planner
+/gallery               Travel Gallery
+/reviews               Traveller Stories
+/contact               Contact and Enquiries
+
+Include a custom 404 page.
+
+Every page should have a distinct visual composition while
+maintaining a consistent brand identity.
+
+==================================================
+06. CINEMATIC INTRODUCTION
+==================================================
+
+Create a short cinematic loading introduction.
+
+Deep jungle background.
+
+Animate a thin orange travel route drawing itself across
+a minimal outline of Sri Lanka.
+
+Reveal the Tour with Chin logo.
+
+Display:
+
+"THE JOURNEY BEGINS"
+
+Transition smoothly into the homepage.
+
+Keep the introduction under two seconds.
+
+Show it only once per session.
+
+Do not create long loading delays.
+
+==================================================
+07. NAVIGATION
+==================================================
+
+Create a transparent navigation bar over the hero.
+
+Left:
+Custom Tour with Chin logo.
+
+Centre:
+
+- Meet Chin
+- Tours
+- Destinations
+- Gallery
+- Reviews
+
+Right:
+Prominent orange "Plan My Trip" button.
+
+The navigation should become a solid dark background
+when scrolling.
+
+Include smooth underline hover effects.
+
+Make the navigation sticky.
+
+On mobile create an immersive full-screen menu with
+large typography, subtle travel photography and smooth
+opening transitions.
+
+Include a functional close button.
+
+==================================================
+08. HOMEPAGE HERO
+==================================================
+
+Create a spectacular full-viewport cinematic hero.
+
+Use authentic high-quality cinematic footage of Sri Lanka.
+
+Preferred scenes:
+
+- Sigiriya Rock at sunrise.
+- A train travelling through Ella.
+- Wild elephants in their natural habitat.
+- Aerial views of tea plantations.
+- A secluded tropical beach.
+- Waterfalls and mountain roads.
+
+Use licensed video footage if available.
+
+If video is unavailable, create an equally beautiful
+full-screen photographic slideshow with controlled
+cinematic zoom and crossfade transitions.
+
+Use a subtle dark gradient overlay for readability.
+
+Main hero content:
+
+Small location label:
+
+KANDY, SRI LANKA
+
+Main headline:
+
+EXPLORE THE
+EXTRAORDINARY.
+
+Add an expressive italic or handwritten phrase:
+
+With Chin.
+
+Supporting paragraph:
+
+"Ancient kingdoms. Misty mountains. Wild encounters.
+Discover Sri Lanka with a local who knows the way."
+
+Primary CTA:
+Explore Tours
+
+Secondary CTA:
+Design My Trip
+
+Include:
+
+- Animated vertical scroll indicator.
+- Current destination label.
+- Animated slide progress line.
+- Manual slide navigation.
+- Image counter such as 01 / 05.
+- Video pause button if using video.
+
+Make the hero feel like the opening scene of a travel film.
+
+Use a bold asymmetric composition with large typography
+positioned carefully over the landscape.
+
+Avoid placing everything in a generic centred layout.
+
+Ensure all important text remains readable over every slide.
+
+==================================================
+09. MEET CHIN
+==================================================
+
+Create a warm editorial section introducing Chin.
+
+Background:
+Warm sand.
+
+Small label:
+01 / YOUR LOCAL GUIDE
+
+Heading:
+
+"Hi, I'm Chin."
+
+Supporting headline:
+
+"Let me show you the Sri Lanka I know."
+
+Use original first-person draft copy based on the supplied
+business information:
+
+"I'm based in Kandy, and I love introducing travellers to
+the landscapes, stories and everyday moments that make
+Sri Lanka special. Whether you're here for ancient cities,
+wildlife, mountain adventures or quiet days beside the
+ocean, let's create a journey around the things you love."
+
+Create a premium portrait photography layout.
+
+IMPORTANT:
+
+Chin's actual portrait has not been supplied.
+
+Do not generate a fake portrait of Chin.
+
+Do not use an unrelated person and identify them as Chin.
+
+Until his image is available, use an atmospheric photograph
+of a Sri Lankan mountain road, landscape or travel setting.
+
+Make it easy to replace later using a configuration file.
+
+Display a beautifully designed language section:
+
+"Let's speak your language."
+
+English
+العربية
+हिन्दी
+සිංහල
+தமிழ்
+
+Label these as spoken languages.
+
+Do not create a non-functional website language selector.
+
+Include:
+
+"More About Me" button.
+
+==================================================
+10. WHY TRAVEL WITH CHIN
+==================================================
+
+Create a visually distinctive editorial section based on
+the genuine themes from the supplied reviews.
+
+Heading:
+
+"Good company makes
+a great journey."
+
+Feature four selling points:
+
+01. A Personal Connection
+02. Local Knowledge
+03. Five Spoken Languages
+04. A Journey Built Around You
+
+Use elegant typography, subtle line icons and photography.
+
+Avoid generic boxed feature cards.
+
+Do not display invented customer statistics.
+
+==================================================
+11. SIGNATURE TOUR COLLECTION
+==================================================
+
+Create a premium dark-background section with immersive
+destination photography.
+
+Heading:
+
+"Where will we go?"
+
+Create a horizontally scrolling collection of large,
+cinematic portrait images.
+
+Include the following SAMPLE tour concepts.
+
+These are proposed itineraries for demonstration and
+must be identified as sample routes until confirmed by Chin.
+
+TOUR 01
+Kandy in a Day
+
+Duration: 1 Day
+
+Suggested experiences:
+- Temple of the Sacred Tooth Relic.
+- Royal Botanical Gardens.
+- Kandy Lake.
+- Local markets.
+- Scenic viewpoints.
+
+TOUR 02
+Ancient Kingdoms
+
+Duration: 3 Days
+
+Suggested destinations:
+- Kandy.
+- Dambulla.
+- Sigiriya.
+- Polonnaruwa.
+
+TOUR 03
+Into the Hill Country
+
+Duration: 4 Days
+
+Suggested destinations:
+- Kandy.
+- Nuwara Eliya.
+- Ella.
+- Tea plantations.
+- Waterfalls.
+
+TOUR 04
+The Wild South
+
+Duration: 5 Days
+
+Suggested destinations:
+- Ella.
+- Yala.
+- Mirissa.
+- Galle.
+
+TOUR 05
+Sri Lanka Uncovered
+
+Duration: 7 Days
+
+Suggested destinations:
+- Negombo.
+- Sigiriya.
+- Kandy.
+- Ella.
+- Southern Coast.
+
+TOUR 06
+The Ultimate Island Journey
+
+Duration: 12 Days
+
+Suggested experiences:
+- Cultural Triangle.
+- Hill Country.
+- Wildlife.
+- Beaches.
+- Local food and culture.
+
+TOUR 07
+Two Hearts, One Island
+
+Duration: 8 Days
+
+A romantic honeymoon itinerary featuring scenic landscapes,
+relaxing coastal experiences and private travel.
+
+Every tour entry should include:
+
+- Large photograph.
+- Title.
+- Duration.
+- Short emotional description.
+- Route summary.
+- View Itinerary button.
+- Save Tour button.
+- Request a Quote button.
+
+Do not invent confirmed business prices.
+
+Display "Request a personalised quote".
+
+Create smooth image hover effects and animated route lines.
+
+==================================================
+12. INDIVIDUAL TOUR DETAILS
+==================================================
+
+Each tour must have its own URL and detailed page.
+
+Include:
+
+- Cinematic hero photograph.
+- Tour title.
+- Duration.
+- Suggested route.
+- Overview.
+- Day-by-day itinerary.
+- Interactive route map.
+- Suggested activities.
+- Photo gallery.
+- Suggested travel style.
+- Practical questions.
+- Customise This Tour button.
+- Request a Quote button.
+
+Create an elegant vertical itinerary timeline.
+
+Allow each day to expand and reveal more information.
+
+On desktop use a sticky enquiry panel.
+
+On mobile use an accessible bottom enquiry button that
+does not cover page content.
+
+Include a visible note:
+
+"Sample itinerary. Your final route and inclusions will
+be confirmed with Chin."
+
+Do not claim accommodation, meals, entry tickets or
+transport are included without confirmation.
+
+==================================================
+13. CINEMATIC TRAVEL INTERLUDE
+==================================================
+
+Create a full-screen immersive photographic transition
+featuring a Sri Lankan mountain road or scenic railway.
+
+Overlay editorial typography:
+
+"The best stories
+happen along the way."
+
+Use subtle parallax movement.
+
+Add a thin animated travel route graphic.
+
+Keep this section emotional and visually simple.
+
+==================================================
+14. EXPLORE SRI LANKA
+==================================================
+
+Create a destination discovery section.
+
+Heading:
+
+"One island.
+Endless adventures."
+
+Create an interactive editorial map of Sri Lanka.
+
+Include:
+
+- Kandy.
+- Sigiriya.
+- Ella.
+- Nuwara Eliya.
+- Dambulla.
+- Polonnaruwa.
+- Yala.
+- Galle.
+- Mirissa.
+- Colombo.
+- Negombo.
+- Trincomalee.
+- Anuradhapura.
+
+Use verified geographic coordinates.
+
+Create custom orange location markers.
+
+When the visitor selects a location:
+
+- Highlight the marker.
+- Display a cinematic photograph.
+- Display the destination name.
+- Show a short description.
+- Show suggested experiences.
+- Provide a View Destination button.
+- Provide an Add to My Trip button.
+
+Create individual destination pages with original content.
+
+Include destination categories:
+
+- Culture
+- Wildlife
+- Mountains
+- Beaches
+- Adventure
+- Local Life
+
+Do not invent opening times, ticket prices or historical
+facts. Verify information from reliable sources.
+
+==================================================
+15. INTERACTIVE TRIP PLANNER
+==================================================
+
+This should be the website's most impressive functional
+feature.
+
+Create a premium multi-step interactive travel planning
+experience.
+
+Page heading:
+
+"Let's build your adventure."
+
+Use a beautiful split-screen layout.
+
+Left:
+Interactive questions.
+
+Right:
+An evolving trip summary, destination photography and map.
+
+STEP 1 – TRAVEL DATES
+
+- Arrival date.
+- Departure date.
+- Flexible dates option.
+- Automatically calculate trip duration.
+
+STEP 2 – WHO IS TRAVELLING?
+
+- Solo traveller.
+- Couple.
+- Honeymoon.
+- Family.
+- Friends.
+- Group.
+
+Include adult and child counters.
+
+STEP 3 – CHOOSE YOUR INTERESTS
+
+Use selectable photographic tiles.
+
+- Wildlife.
+- History and culture.
+- Mountains.
+- Beaches.
+- Hiking.
+- Tea plantations.
+- Photography.
+- Local food.
+- Village life.
+- Relaxation.
+
+STEP 4 – SELECT DESTINATIONS
+
+Allow visitors to choose destinations from an interactive
+map or photographic selection grid.
+
+STEP 5 – TRAVEL STYLE
+
+- Budget.
+- Comfortable.
+- Premium.
+- Luxury.
+
+STEP 6 – PREFERRED LANGUAGE
+
+- English.
+- Arabic.
+- Hindi.
+- Sinhala.
+- Tamil.
+
+STEP 7 – PERSONALISE
+
+- Pickup location.
+- Drop-off location.
+- Special requests.
+- Additional preferences.
+
+STEP 8 – YOUR SUGGESTED JOURNEY
+
+Generate a personalised sample itinerary using local
+rule-based logic.
+
+Display:
+
+- Day-by-day activities.
+- Selected destinations.
+- Route map.
+- Number of travellers.
+- Trip duration.
+- Selected interests.
+- Preferred language.
+- Travel style.
+
+Allow visitors to:
+
+- Edit the itinerary.
+- Add destinations.
+- Remove destinations.
+- Rearrange activities.
+- Save trip preferences locally.
+- Print or download an attractive itinerary PDF.
+- Prepare a WhatsApp enquiry.
+
+Ensure the proposed route is geographically reasonable.
+
+If too many destinations are selected for the available
+days, provide a helpful warning and suggest alternatives.
+
+Do not generate unrealistic travel schedules.
+
+The PDF should include the Tour with Chin logo, travel
+dates, daily schedule, and a sample itinerary disclaimer.
+
+No real reservations should be created.
+
+==================================================
+16. REAL TRAVELLER EXPERIENCES
+==================================================
+
+Create a premium section using the supplied traveller
+photographs.
+
+Heading:
+
+"Real people.
+Unforgettable journeys."
+
+Use the uploaded photographs intelligently.
+
+PHOTO 1:
+Ocean-facing seating area with a natural wooden roof.
+
+Use in the coastal travel gallery or relaxation section.
+
+PHOTO 2:
+Travellers standing at a mountain viewpoint.
+
+Use as an important visual in the traveller experience
+section.
+
+PHOTO 3:
+A tall observation tower photographed against sunlight.
+
+Use in the adventure gallery.
+
+There is a duplicated ocean-view photograph.
+
+Remove the duplicate.
+
+Do not identify the people in these photographs as Chin.
+
+Do not assign the photographs to specific reviewers or
+claim exact locations without confirmation.
+
+Preserve the authentic colours of the supplied photographs.
+
+Use their natural portrait orientation creatively.
+
+Build a masonry photography gallery featuring:
+
+- Customer travel moments.
+- Landscapes.
+- Wildlife.
+- Cultural sites.
+- Mountains.
+- Beaches.
+- Local experiences.
+
+Include a full-screen lightbox with swipe navigation,
+keyboard navigation and image captions.
+
+==================================================
+17. GENUINE TRIPADVISOR REVIEWS
+==================================================
+
+Use the supplied Tripadvisor review screenshot.
+
+Create a beautifully designed testimonial section.
+
+Heading:
+
+"Don't just take my word for it."
+
+Use genuine excerpts from the supplied screenshots.
+
+REVIEW 01
+
+Name: Ben M
+Location: London, United Kingdom
+Rating: 5 out of 5
+Travelled with friends
+Visited: November 2026
+
+Excerpt:
+
+"If I could give more than 5 stars, I absolutely would!"
+
+REVIEW 02
+
+Name: Jessica R
+Location: London, United Kingdom
+Rating: 5 out of 5
+Travelled with friends
+Visited: December 2026
+
+Excerpt:
+
+"He was fun, warm, friendly, and professional."
+
+REVIEW 03
+
+Name: neiltravelstheworld
+Location: London, United Kingdom
+Rating: 5 out of 5
+Travelled as a couple
+Visited: January 2026
+
+Excerpt:
+
+"Chin was fantastic – friendly, knowledgeable and
+always going the extra mile."
+
+Attribute these excerpts to Tripadvisor.
+
+Create a premium testimonial carousel with elegant
+typography, large quotation marks and subtle transitions.
+
+Use navigation arrows and touch gestures.
+
+Do not simply display the review screenshot as a webpage.
+
+Recreate the content in an original visual design.
+
+Do not generate additional fake reviews.
+
+Do not invent an overall Tripadvisor rating or review count.
+
+Include a functional button:
+
+"Read Reviews on Tripadvisor"
+
+Link directly to the original Tripadvisor business profile.
+
+Open the link in a new tab.
+
+==================================================
+18. TRAVEL VEHICLE SECTION
+==================================================
+
+Create a reusable vehicle showcase component.
+
+Prepare support for:
+
+- Exterior photographs.
+- Interior photographs.
+- Passenger capacity.
+- Luggage capacity.
+- Air conditioning.
+- Vehicle information.
+- Comfort features.
+
+Vehicle information has not been provided yet.
+
+Keep this section hidden until actual details are supplied.
+
+Do not invent a vehicle model or specifications.
+
+Make it possible to enable this section using the central
+configuration file.
+
+==================================================
+19. FREQUENTLY ASKED QUESTIONS
+==================================================
+
+Create an elegant accordion FAQ section.
+
+Include questions such as:
+
+- Can I customise my itinerary?
+- What languages do you speak?
+- Can I plan a honeymoon trip?
+- How can I request a quotation?
+- Can I choose my own destinations?
+- How do I contact Chin?
+- Can I request airport pickup?
+- Are accommodation and entrance fees included?
+- What should I bring for my trip?
+
+Only provide confirmed answers.
+
+For unconfirmed services, invite travellers to include
+their requirements in the enquiry.
+
+Do not invent deposit, cancellation or refund policies.
+
+==================================================
+20. CONTACT AND WHATSAPP SYSTEM
+==================================================
+
+Create a dedicated contact page.
+
+Heading:
+
+"Every adventure starts
+with a conversation."
+
+Include a beautiful enquiry form:
+
+- Full name.
+- Country.
+- Email address.
+- WhatsApp number.
+- Arrival date.
+- Departure date.
+- Number of travellers.
+- Preferred tour.
+- Preferred language.
+- Special requests.
+
+Add proper form validation.
+
+Allow the visitor to generate a prepared WhatsApp message.
+
+Example message format:
+
+Hello Chin!
+
+I would like to plan a trip to Sri Lanka.
+
+Name: [Name]
+Country: [Country]
+Arrival: [Date]
+Departure: [Date]
+Travellers: [Number]
+Preferred language: [Language]
+Destinations: [Destinations]
+Interests: [Interests]
+Special requests: [Message]
+
+Could you please suggest an itinerary and quotation?
+
+Thank you!
+
+Use URL encoding for WhatsApp messages.
+
+IMPORTANT:
+
+Chin's WhatsApp number has not been provided.
+
+Create a configuration variable:
+
+whatsappNumber: ""
+
+While the number is empty, display a polished WhatsApp
+message preview with a Copy Message button.
+
+Show a discreet demonstration notice.
+
+Once a valid number is entered, automatically activate
+the WhatsApp deep-link feature.
+
+Do not use fake numbers.
+
+Do not send messages automatically.
+
+Do not claim that a message has been sent if it has not.
+
+Do not store visitor contact information in localStorage.
+
+==================================================
+21. FINAL HOMEPAGE CALL TO ACTION
+==================================================
+
+Create a dramatic sunset photograph or cinematic video
+featuring Sri Lanka.
+
+Use large typography:
+
+"Ready for the
+road ahead?"
+
+Supporting text:
+
+"Tell me what you love, and let's start planning your
+Sri Lankan adventure."
+
+Buttons:
+
+- Plan My Trip
+- Talk to Chin
+
+Use a subtle cinematic background movement.
+
+==================================================
+22. FOOTER
+==================================================
+
+Create a deep jungle-green footer.
+
+Include:
+
+- Tour with Chin logo.
+- Short business introduction.
+- Kandy, Sri Lanka.
+- Main navigation.
+- Tour collections.
+- Destinations.
+- Tripadvisor link.
+- Spoken languages.
+- Contact links when configured.
+- Back to top button.
+
+Add a discreet configurable website design credit:
+
+"Website designed by [AGENCY NAME]"
+
+Make the agency name and URL editable from the central
+configuration file.
+
+Include a small prototype notice during demonstration mode.
+
+Hide unconfigured social media links.
+
+==================================================
+23. ADVANCED ANIMATION REQUIREMENTS
+==================================================
+
+Implement the following professional animations:
+
+- Cinematic text reveals.
+- Smooth page transitions.
+- Scroll-triggered photographic reveals.
+- Slight image parallax.
+- Animated travel route lines.
+- Smooth gallery transitions.
+- Subtle magnetic button effects on desktop.
+- Hover image zoom.
+- Animated itinerary progress.
+- Destination map interaction.
+- Elegant mobile menu transitions.
+- Scroll progress indicator.
+
+Use animations carefully.
+
+Never sacrifice usability for animation.
+
+Do not override natural scrolling unnecessarily.
+
+Support prefers-reduced-motion.
+
+Keep animations smooth on mid-range mobile devices.
+
+==================================================
+24. PHOTOGRAPHY AND VIDEO
+==================================================
+
+Visual quality is extremely important.
+
+Use authentic Sri Lankan photography from appropriate,
+licensed sources.
+
+Prioritise:
+
+- Sigiriya aerial views.
+- Ella Nine Arch Bridge.
+- Sri Lankan elephants.
+- Tea plantations.
+- Mountain roads.
+- Traditional Sri Lankan markets.
+- Tropical waterfalls.
+- Galle Fort.
+- South coast beaches.
+- Ancient temples.
+- Local cuisine.
+- Authentic travel moments.
+
+Use the uploaded photographs throughout the website where
+appropriate.
+
+Do not display screenshots of Tripadvisor as design assets.
+
+Do not use irrelevant photographs from other countries.
+
+Do not generate fake customer photographs.
+
+Avoid broken external image links.
+
+Download and optimise licensed assets locally when permitted.
+
+Maintain a source and licensing record for sourced media.
+
+Use responsive WebP or AVIF images.
+
+Provide video poster images and graceful fallbacks.
+
+Do not autoplay audio.
+
+==================================================
+25. CENTRAL BUSINESS CONFIGURATION
+==================================================
+
+Create:
+
+src/config/business.ts
+
+Include editable fields for:
+
+businessName
+tagline
+location
+whatsappNumber
+phoneNumber
+email
+guidePhoto
+spokenLanguages
+tripadvisorUrl
+instagramUrl
+facebookUrl
+vehicleInformation
+agencyName
+agencyWebsite
+demoMode
+
+Create separate structured data files for:
+
+- Tours.
+- Destinations.
+- Testimonials.
+- Gallery photographs.
+- FAQ.
+- Itinerary suggestions.
+
+Make it extremely easy to replace photographs, prices,
+business information, tour packages and contact details.
+
+Set demoMode to true by default.
+
+While demoMode is enabled:
+
+- Show sample itinerary notices.
+- Prevent real form submissions.
+- Disable search engine indexing.
+- Avoid false booking confirmations.
+
+==================================================
+26. MOBILE RESPONSIVENESS
+==================================================
+
+The mobile version must look as impressive as desktop.
+
+Test at:
+
+- 360px.
+- 375px.
+- 390px.
+- 430px.
+- 768px.
+- 1024px.
+- 1440px.
+- 1920px.
+
+Ensure:
+
+- Perfect typography scaling.
+- No overlapping elements.
+- No horizontal overflow.
+- Proper touch targets.
+- Swipeable galleries.
+- Responsive trip planner.
+- Mobile-friendly maps.
+- Accessible navigation.
+- Readable text over photography.
+- Fast loading on mobile connections.
+
+==================================================
+27. PERFORMANCE AND SEO
+==================================================
+
+Implement:
+
+- Unique page titles.
+- Meta descriptions.
+- Open Graph metadata.
+- Semantic HTML.
+- Accessible navigation.
+- Descriptive image alt text.
+- Lazy loading.
+- Responsive image sizes.
+- Code splitting.
+- Optimised video loading.
+- Proper heading hierarchy.
+- Keyboard accessibility.
+- Clear focus states.
+
+Prepare the website for future search terms such as:
+
+- Sri Lanka personal tour guide.
+- Kandy tour guide.
+- Private Sri Lanka tours.
+- Sri Lanka driver guide.
+- Custom Sri Lanka itinerary.
+- Arabic speaking tour guide Sri Lanka.
+- Hindi speaking tour guide Sri Lanka.
+
+Keep indexing disabled until the client approves the
+website for publication.
+
+==================================================
+28. FINAL QUALITY ASSURANCE
+==================================================
+
+Before completing the project:
+
+1. Run the application.
+2. Check every page.
+3. Test navigation.
+4. Test tour details.
+5. Test the trip planner.
+6. Test saved tours.
+7. Test itinerary PDF generation.
+8. Test the WhatsApp message preview.
+9. Test form validation.
+10. Test the interactive map.
+11. Test the photography gallery.
+12. Test desktop and mobile layouts.
+13. Fix broken images.
+14. Fix browser console errors.
+15. Check accessibility.
+16. Run the production build.
+17. Refine weak visual sections.
+
+Do not leave unfinished pages.
+
+Do not leave non-functional buttons.
+
+Do not use Lorem Ipsum.
+
+Do not fabricate business information.
+
+The final result must be a polished, cinematic,
+adventure-focused website prototype that can be presented
+directly to Tour with Chin as a professional commercial
+website proposal.
+
+Build the complete experience now.
