@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUp, ArrowUpRight, Menu, X } from 'lucide-react';
-import { business } from '@/config/business';
+import { ArrowUp, ArrowUpRight, Menu, MessageCircle, X } from 'lucide-react';
+import { business, isValidWhatsapp } from '@/config/business';
 import { tours } from '@/data/tours';
 import { destinations } from '@/data/destinations';
 import { img } from '@/lib/site';
 import { lenisRef } from '@/lib/motion';
+import { whatsappLink } from '@/lib/whatsapp';
 import { IslandMark, Logo } from './Brand';
 
 const NAV = [
@@ -148,12 +149,14 @@ export function ScrollProgress() {
 
 export function Footer() {
   const toTop = () => (lenisRef.current ? lenisRef.current.scrollTo(0) : window.scrollTo({ top: 0, behavior: 'smooth' }));
+  const directWa = whatsappLink("Hello Chin! I'm interested in planning a trip to Sri Lanka.");
   const contacts = [
-    business.email && { label: business.email, href: `mailto:${business.email}` },
-    business.phoneNumber && { label: business.phoneNumber, href: `tel:${business.phoneNumber}` },
-    business.instagramUrl && { label: 'Instagram', href: business.instagramUrl },
-    business.facebookUrl && { label: 'Facebook', href: business.facebookUrl },
-  ].filter(Boolean) as { label: string; href: string }[];
+    directWa && { label: `WhatsApp: ${business.whatsappNumber}`, href: directWa, external: true },
+    business.email && { label: business.email, href: `mailto:${business.email}`, external: false },
+    business.phoneNumber && { label: business.phoneNumber, href: `tel:${business.phoneNumber}`, external: false },
+    business.instagramUrl && { label: 'Instagram', href: business.instagramUrl, external: true },
+    business.facebookUrl && { label: 'Facebook', href: business.facebookUrl, external: true },
+  ].filter(Boolean) as { label: string; href: string; external: boolean }[];
 
   return (
     <footer className="relative bg-jungle text-sand overflow-hidden">
@@ -198,7 +201,18 @@ export function Footer() {
             </a>
             {contacts.length > 0 && (
               <ul className="mt-4 space-y-2 text-sm">
-                {contacts.map((c) => <li key={c.href}><a className="hover:text-ember" href={c.href}>{c.label}</a></li>)}
+                {contacts.map((c) => (
+                  <li key={c.href}>
+                    <a
+                      className="inline-flex items-center gap-1.5 hover:text-ember"
+                      href={c.href}
+                      {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    >
+                      {c.label}
+                      {c.external && <ArrowUpRight className="h-3.5 w-3.5" />}
+                    </a>
+                  </li>
+                ))}
               </ul>
             )}
           </div>
@@ -272,6 +286,27 @@ export function PageHero({ image, chapter, title, sub, children, height = 'min-h
         {children}
       </div>
     </section>
+  );
+}
+
+export function FloatingWhatsapp() {
+  const { pathname } = useLocation();
+  if (!isValidWhatsapp(business.whatsappNumber)) return null;
+  const href = whatsappLink("Hello Chin! I'm interested in planning a trip to Sri Lanka.");
+  if (!href) return null;
+  const onTourDetail = /^\/tours\/[^/]+/.test(pathname);
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Contact Chin on WhatsApp at ${business.whatsappNumber}`}
+      data-testid="button-floating-whatsapp"
+      className={`group fixed right-5 z-40 inline-flex items-center gap-3 border border-sand/20 bg-jungle px-4 py-3 text-sand shadow-lg transition-all duration-300 hover:border-ember hover:bg-ember hover:text-soft md:bottom-8 md:right-8 md:px-5 ${onTourDetail ? 'bottom-24 lg:bottom-8' : 'bottom-6'}`}
+    >
+      <MessageCircle className="h-5 w-5 shrink-0 text-ember group-hover:text-soft" />
+      <span className="hidden text-xs font-bold uppercase tracking-[0.16em] sm:inline">WhatsApp Chin</span>
+    </a>
   );
 }
 

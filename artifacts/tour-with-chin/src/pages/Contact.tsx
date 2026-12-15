@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { ArrowUpRight, Check } from 'lucide-react';
+import { ArrowUpRight, Check, MessageCircle } from 'lucide-react';
 import { business } from '@/config/business';
 import { tours } from '@/data/tours';
 import { useSeo } from '@/lib/site';
@@ -135,8 +135,20 @@ export default function Contact() {
                 {!valid && <p className="mt-3 text-xs text-jungle/50">Complete the required fields to copy or send.</p>}
               </div>
               <div className="mt-10 border-t border-jungle/15 pt-6 text-jungle">
-                <p className="chapter text-jungle/50">Also find Chin on</p>
-                <a href={business.tripadvisorUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 font-semibold hover:text-ember">Tripadvisor <ArrowUpRight className="h-4 w-4" /></a>
+                <p className="chapter text-jungle/50">Direct contact</p>
+                {whatsappLink("Hello Chin! I'm interested in planning a trip to Sri Lanka.") && (
+                  <a
+                    href={whatsappLink("Hello Chin! I'm interested in planning a trip to Sri Lanka.")!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${btnPrimary} mt-4 w-full justify-between`}
+                    data-testid="button-contact-whatsapp-direct"
+                  >
+                    <span className="inline-flex items-center gap-2"><MessageCircle className="h-4 w-4" /> WhatsApp Chin ({business.whatsappNumber})</span>
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                )}
+                <a href={business.tripadvisorUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 font-semibold hover:text-ember">Tripadvisor <ArrowUpRight className="h-4 w-4" /></a>
                 {business.email && <a href={`mailto:${business.email}`} className="mt-2 block font-semibold hover:text-ember">{business.email}</a>}
                 {business.phoneNumber && <a href={`tel:${business.phoneNumber}`} className="mt-2 block font-semibold hover:text-ember">{business.phoneNumber}</a>}
                 <p className="mt-4 text-sm text-jungle/60">Based in {business.location}. Spoken languages: {business.spokenLanguages.map((l) => l.name).join(', ')}.</p>

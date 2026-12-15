@@ -22,8 +22,8 @@ export const business = {
   tagline: 'Discover Sri Lanka with a local who knows the way.',
   location: 'Kandy, Sri Lanka',
 
-  /** International format, digits only, e.g. "94771234567". Leave empty until supplied. */
-  whatsappNumber: '',
+  /** International format, e.g. "+94 77 534 8526". Leave empty until supplied. */
+  whatsappNumber: '+94 77 534 8526',
   phoneNumber: '',
   email: '',
 

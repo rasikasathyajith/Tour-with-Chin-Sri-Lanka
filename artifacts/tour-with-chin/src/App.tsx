@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Footer, Intro, Nav, ScrollProgress } from '@/components/site/Shell';
+import { FloatingWhatsapp, Footer, Intro, Nav, ScrollProgress } from '@/components/site/Shell';
 import { lenisRef } from '@/lib/motion';
 import { prefersReducedMotion } from '@/lib/site';
 
@@ -89,6 +89,7 @@ function Shell() {
         </motion.main>
       </AnimatePresence>
       <Footer />
+      <FloatingWhatsapp />
     </div>
   );
 }
