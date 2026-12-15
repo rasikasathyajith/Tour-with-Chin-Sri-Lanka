@@ -35,7 +35,7 @@ function PageSkeleton() {
 function Shell() {
   const location = useLocation();
   const [intro, setIntro] = useState(() => {
-    try { return !sessionStorage.getItem('twc-intro') && !prefersReducedMotion(); } catch { return false; }
+    try { return location.pathname === '/' && !sessionStorage.getItem('twc-intro') && !prefersReducedMotion(); } catch { return false; }
   });
 
   useEffect(() => {

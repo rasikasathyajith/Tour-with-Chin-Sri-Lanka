@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { AlertTriangle, ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Check, Download, Minus, Plus, RotateCcw, Save, Trash2, X } from 'lucide-react';
+import { AlertTriangle, ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Check, ChevronDown, Download, Minus, Plus, RotateCcw, Save, Trash2, X } from 'lucide-react';
 import { business } from '@/config/business';
 import { destBySlug, destinations } from '@/data/destinations';
 import { interests } from '@/data/itinerarySuggestions';
@@ -58,6 +58,7 @@ export default function Planner() {
   const [savedAt, setSavedAt] = useState<string | null>(null);
   const [newAct, setNewAct] = useState<Record<string, string>>({});
   const [pdfBusy, setPdfBusy] = useState(false);
+  const [mobileSummaryOpen, setMobileSummaryOpen] = useState(false);
   const loaded = useRef(false);
   const topRef = useRef<HTMLDivElement>(null);
 
@@ -143,34 +144,62 @@ export default function Planner() {
 
   return (
     <div className="bg-soft text-jungle">
-      <section className="relative overflow-hidden bg-jungle pb-14 pt-32 text-sand">
+      <section className="relative overflow-hidden bg-jungle pb-10 pt-28 text-sand sm:pb-14 sm:pt-32">
         <img src={img('images/viewpoint.jpg')} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25" />
         <div className="relative mx-auto max-w-[1600px] px-5 md:px-10">
           <p className="chapter text-sun">Interactive trip planner · 8 steps</p>
-          <h1 className="display mt-5 text-[16vw] md:text-[9rem]">Let's build<br /><span className="text-ember">your adventure.</span></h1>
+          <h1 className="display mt-4 sm:mt-5 text-[14vw] sm:text-[15vw] md:text-[9rem]">Let's build<br /><span className="text-ember">your adventure.</span></h1>
         </div>
       </section>
+
+      {/* Mobile live trip summary toggle */}
+      <div className="border-b border-sand/15 bg-jungle text-sand lg:hidden">
+        <button
+          type="button"
+          onClick={() => setMobileSummaryOpen((o) => !o)}
+          aria-expanded={mobileSummaryOpen}
+          data-testid="button-mobile-summary-toggle"
+          className="flex w-full items-center justify-between px-5 py-3.5 text-left"
+        >
+          <span className="text-xs font-bold uppercase tracking-[0.16em] text-sun">
+            Trip Summary · {n > 0 ? `${n}d` : 'Dates'} · {s.adults + s.children} {s.adults + s.children === 1 ? 'guest' : 'guests'} · {routePoints.length || 'Auto'} stops
+          </span>
+          <ChevronDown className={`h-4 w-4 text-sand transition-transform ${mobileSummaryOpen ? 'rotate-180' : ''}`} />
+        </button>
+        <AnimatePresence initial={false}>
+          {mobileSummaryOpen && (
+            <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden border-t border-sand/15">
+              <div className="space-y-4 px-5 py-5 text-sm">
+                <Row k="Dates" v={s.flexible ? `Flexible · about ${n} days` : s.arrival && s.departure && n ? `${s.arrival} → ${s.departure} · ${n} days` : '—'} />
+                <Row k="Travellers" v={`${s.party} · ${s.adults} adult${s.adults !== 1 ? 's' : ''}${s.children ? ` · ${s.children} child${s.children > 1 ? 'ren' : ''}` : ''}`} />
+                <Row k="Route" v={routePoints.length ? routePoints.map((p) => p.name).join(' → ') : 'Suggested from interests'} />
+                <Row k="Style" v={`${s.style} · ${s.language}`} />
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
 
       <div ref={topRef} className="scroll-mt-[72px]" />
       <div className="mx-auto grid max-w-[1600px] lg:grid-cols-12">
         {/* LEFT */}
-        <div className="px-5 py-12 md:px-10 lg:col-span-7 lg:py-16">
-          <nav aria-label="Planner steps" className="mb-10">
+        <div className="px-5 py-8 sm:py-12 md:px-10 lg:col-span-7 lg:py-16">
+          <nav aria-label="Planner steps" className="mb-8 sm:mb-10">
             <div className="flex items-center justify-between">
               <span className="chapter text-ember">Step {pad(step + 1)} / 08</span>
-              <button onClick={reset} className="chapter inline-flex items-center gap-1 text-jungle/50 hover:text-ember" data-testid="button-planner-reset"><RotateCcw className="h-3 w-3" /> Start over</button>
+              <button onClick={reset} className="chapter inline-flex min-h-[36px] items-center gap-1 text-jungle/50 hover:text-ember" data-testid="button-planner-reset"><RotateCcw className="h-3 w-3" /> Start over</button>
             </div>
             <div className="mt-3 h-[2px] bg-jungle/10"><motion.div className="h-full origin-left bg-ember" animate={{ scaleX: (step + 1) / 8 }} transition={{ duration: 0.6 }} /></div>
-            <ol className="no-scrollbar mt-4 flex gap-4 overflow-x-auto">
+            <ol className="no-scrollbar -mx-5 mt-4 flex gap-4 overflow-x-auto px-5 sm:mx-0 sm:px-0">
               {STEPS.map((t, k) => (
-                <li key={t}><button onClick={() => (k <= step || canNext ? goto(k) : null)} className={`chapter whitespace-nowrap ${k === step ? 'text-jungle' : 'text-jungle/40 hover:text-jungle'}`} data-testid={`button-step-${k + 1}`}>{pad(k + 1)} {t}</button></li>
+                <li key={t}><button onClick={() => (k <= step || canNext ? goto(k) : null)} className={`chapter min-h-[36px] whitespace-nowrap ${k === step ? 'text-jungle' : 'text-jungle/40 hover:text-jungle'}`} data-testid={`button-step-${k + 1}`}>{pad(k + 1)} {t}</button></li>
               ))}
             </ol>
           </nav>
 
           <AnimatePresence mode="wait">
             <motion.div key={step} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.4 }}>
-              <h2 className="display text-6xl md:text-7xl">{STEPS[step]}</h2>
+              <h2 className="display text-4xl sm:text-6xl md:text-7xl">{STEPS[step]}</h2>
 
               {step === 0 && (
                 <div className="mt-10 space-y-8">

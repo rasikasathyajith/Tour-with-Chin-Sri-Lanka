@@ -19,9 +19,9 @@ export default function Gallery() {
       <PageHero image="images/viewpoint.jpg" chapter="Travel gallery" title={<>Frames from<br /><span className="text-ember">the road.</span></>} height="min-h-[70dvh]" />
       <section className="bg-charcoal py-16 text-sand md:py-24">
         <div className="mx-auto max-w-[1600px] px-5 md:px-10">
-          <div className="mb-10 flex flex-wrap gap-2" role="group" aria-label="Filter gallery">
+          <div className="no-scrollbar -mx-5 mb-8 flex flex-nowrap gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:mb-10 sm:flex-wrap sm:px-0" role="group" aria-label="Filter gallery">
             {(['All', ...galleryCategories] as const).map((c) => (
-              <button key={c} onClick={() => setCat(c)} aria-pressed={cat === c} className={`min-h-[40px] px-4 text-[13px] font-bold border ${cat === c ? 'bg-ember border-ember text-soft' : 'border-sand/25 text-sand/80 hover:border-sand'}`} data-testid={`button-gallery-${c.toLowerCase().replace(/\s/g, '-')}`}>{c}</button>
+              <button key={c} onClick={() => setCat(c)} aria-pressed={cat === c} className={`min-h-[42px] shrink-0 whitespace-nowrap px-4 text-[13px] font-bold border ${cat === c ? 'bg-ember border-ember text-soft' : 'border-sand/25 text-sand/80 hover:border-sand'}`} data-testid={`button-gallery-${c.toLowerCase().replace(/\s/g, '-')}`}>{c}</button>
             ))}
           </div>
           <motion.div layout className="columns-2 gap-3 md:columns-3 md:gap-5 xl:columns-4">

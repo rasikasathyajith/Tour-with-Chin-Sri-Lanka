@@ -62,11 +62,11 @@ export function Hero() {
       <div className="absolute inset-0 bg-gradient-to-r from-charcoal/80 via-charcoal/30 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-transparent to-charcoal/30" />
 
-      <div className="relative z-10 mx-auto flex h-full max-w-[1600px] flex-col justify-end px-5 pb-28 md:px-10 md:pb-32">
-        <motion.p initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2, duration: 0.8 }} className="chapter mb-6 flex items-center gap-3 text-sun">
-          <span className="h-px w-10 bg-ember" /> Kandy, Sri Lanka
+      <div className="relative z-10 mx-auto flex h-full max-w-[1600px] flex-col justify-end px-5 pt-24 pb-28 md:px-10 md:pb-32">
+        <motion.p initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2, duration: 0.8 }} className="chapter mb-4 sm:mb-6 flex items-center gap-3 text-sun">
+          <span className="h-px w-8 sm:w-10 bg-ember" /> Kandy, Sri Lanka
         </motion.p>
-        <h1 className="display text-[19vw] sm:text-[15vw] lg:text-[11.5rem] leading-[0.82]">
+        <h1 className="display text-[14.5vw] sm:text-[14vw] lg:text-[11.5rem] leading-[0.84]">
           {['Explore the', 'Extraordinary.'].map((line, k) => (
             <span key={line} className="block overflow-hidden pb-1">
               <motion.span className={`block ${k === 1 ? 'md:pl-[8vw]' : ''}`} initial={{ y: '105%' }} animate={{ y: 0 }} transition={{ delay: 0.3 + k * 0.12, duration: 1.1, ease: [0.2, 0.8, 0.1, 1] }}>
@@ -75,35 +75,40 @@ export function Hero() {
             </span>
           ))}
         </h1>
-        <div className="mt-4 flex flex-col gap-8 md:mt-2 md:flex-row md:items-end md:justify-between md:pl-[8vw]">
+        <div className="mt-3 flex flex-col gap-6 sm:mt-4 md:mt-2 md:flex-row md:items-end md:justify-between md:pl-[8vw]">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, duration: 0.9 }} className="max-w-md">
-            <p className="editorial text-4xl text-ember md:text-5xl">With Chin.</p>
-            <p className="mt-4 text-base leading-relaxed text-sand/85 md:text-lg">
+            <p className="editorial text-3xl text-ember sm:text-4xl md:text-5xl">With Chin.</p>
+            <p className="mt-3 sm:mt-4 text-sm leading-relaxed text-sand/85 sm:text-base md:text-lg">
               Ancient kingdoms. Misty mountains. Wild encounters. Discover Sri Lanka with a local who knows the way.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Magnetic><Link to="/tours" className={btnPrimary} data-testid="button-hero-explore">Explore Tours <ArrowRight className="h-4 w-4" /></Link></Magnetic>
-              <Magnetic><Link to="/plan-your-trip" className={btnGhostLight} data-testid="button-hero-design">Design My Trip</Link></Magnetic>
+            <div className="mt-5 sm:mt-7 flex flex-wrap gap-2.5 sm:gap-3">
+              <Magnetic className="flex-1 sm:flex-initial"><Link to="/tours" className={`${btnPrimary} w-full sm:w-auto !px-5`} data-testid="button-hero-explore">Explore Tours <ArrowRight className="h-4 w-4" /></Link></Magnetic>
+              <Magnetic className="flex-1 sm:flex-initial"><Link to="/plan-your-trip" className={`${btnGhostLight} w-full sm:w-auto !px-5`} data-testid="button-hero-design">Design My Trip</Link></Magnetic>
             </div>
           </motion.div>
         </div>
       </div>
 
       {/* controls */}
-      <div className="absolute inset-x-0 bottom-0 z-20 mx-auto flex max-w-[1600px] items-center gap-4 px-5 pb-7 md:px-10">
-        <span className="display text-2xl tabular-nums" data-testid="text-hero-counter">{pad(i + 1)} <span className="text-sand/40">/ {pad(slides.length)}</span></span>
-        <div className="relative h-px flex-1 max-w-xs bg-sand/25 overflow-hidden">
-          <div key={`${i}-${playing}`} className={`absolute inset-0 bg-ember ${playing ? 'progress-run' : ''}`} style={{ animationDuration: `${SLIDE_MS}ms`, transform: playing ? undefined : 'scaleX(0)' }} />
-        </div>
+      <div className="absolute inset-x-0 bottom-0 z-20 mx-auto max-w-[1600px] px-5 pb-5 sm:pb-7 md:px-10">
         <AnimatePresence mode="wait">
-          <motion.span key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className="chapter hidden text-sand/80 sm:block" data-testid="text-hero-destination">{slides[i].label}</motion.span>
+          <motion.p key={i} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="chapter mb-2 text-[10px] text-sand/75 sm:hidden">{slides[i].label}</motion.p>
         </AnimatePresence>
-        <div className="ml-auto flex gap-2">
-          <button onClick={() => setPlaying((p) => !p)} className="grid h-11 w-11 place-items-center border border-sand/30 hover:bg-sand hover:text-jungle transition-colors" aria-label={playing ? 'Pause slideshow' : 'Play slideshow'} data-testid="button-hero-pause">
-            {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-          </button>
-          <button onClick={() => go(i - 1)} className="grid h-11 w-11 place-items-center border border-sand/30 hover:bg-sand hover:text-jungle transition-colors" aria-label="Previous slide" data-testid="button-hero-prev"><ArrowLeft className="h-4 w-4" /></button>
-          <button onClick={() => go(i + 1)} className="grid h-11 w-11 place-items-center border border-sand/30 hover:bg-sand hover:text-jungle transition-colors" aria-label="Next slide" data-testid="button-hero-next"><ArrowRight className="h-4 w-4" /></button>
+        <div className="flex items-center gap-3 sm:gap-4">
+          <span className="display text-xl sm:text-2xl tabular-nums" data-testid="text-hero-counter">{pad(i + 1)} <span className="text-sand/40">/ {pad(slides.length)}</span></span>
+          <div className="relative h-px flex-1 max-w-xs bg-sand/25 overflow-hidden">
+            <div key={`${i}-${playing}`} className={`absolute inset-0 bg-ember ${playing ? 'progress-run' : ''}`} style={{ animationDuration: `${SLIDE_MS}ms`, transform: playing ? undefined : 'scaleX(0)' }} />
+          </div>
+          <AnimatePresence mode="wait">
+            <motion.span key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className="chapter hidden text-sand/80 sm:block" data-testid="text-hero-destination">{slides[i].label}</motion.span>
+          </AnimatePresence>
+          <div className="ml-auto flex gap-1.5 sm:gap-2">
+            <button onClick={() => setPlaying((p) => !p)} className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center border border-sand/30 hover:bg-sand hover:text-jungle transition-colors" aria-label={playing ? 'Pause slideshow' : 'Play slideshow'} data-testid="button-hero-pause">
+              {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+            </button>
+            <button onClick={() => go(i - 1)} className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center border border-sand/30 hover:bg-sand hover:text-jungle transition-colors" aria-label="Previous slide" data-testid="button-hero-prev"><ArrowLeft className="h-4 w-4" /></button>
+            <button onClick={() => go(i + 1)} className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center border border-sand/30 hover:bg-sand hover:text-jungle transition-colors" aria-label="Next slide" data-testid="button-hero-next"><ArrowRight className="h-4 w-4" /></button>
+          </div>
         </div>
       </div>
       <div className="absolute right-6 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-center gap-4 md:flex" aria-hidden="true">
@@ -147,7 +152,7 @@ export function TourShowcase() {
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>
             <Chapter n="03" label="Signature tour collection" light />
-            <h2 id="tours-heading" data-reveal className="display mt-6 text-7xl md:text-[9rem]">Where will<br /><span className="editorial normal-case text-ember text-6xl md:text-[7.5rem] tracking-normal">we go?</span></h2>
+            <h2 id="tours-heading" data-reveal className="display mt-6 text-5xl sm:text-7xl md:text-[9rem]">Where will<br /><span className="editorial normal-case text-ember text-4xl sm:text-6xl md:text-[7.5rem] tracking-normal">we go?</span></h2>
           </div>
           <div data-reveal className="max-w-sm">
             <p className="text-sand/70 leading-relaxed">Seven sample routes to spark ideas. Each is a starting point — the final route is always confirmed with Chin.</p>
@@ -218,21 +223,21 @@ export function DestinationExplorer({ showHeading = true }: { showHeading?: bool
           <div className="mb-12 grid gap-8 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
               <Chapter n="04" label="Explore Sri Lanka" />
-              <h2 id="explore-heading" data-reveal className="display mt-6 text-7xl text-jungle md:text-[8.5rem]">One island.<br /><span className="text-ocean">Endless adventures.</span></h2>
+              <h2 id="explore-heading" data-reveal className="display mt-6 text-5xl text-jungle sm:text-7xl md:text-[8.5rem]">One island.<br /><span className="text-ocean">Endless adventures.</span></h2>
             </div>
             <p data-reveal className="md:col-span-4 md:col-start-9 text-jungle/70 leading-relaxed">Tap a marker to preview a place. Add the ones that call to you, and they will be waiting in your trip planner.</p>
           </div>
         )}
-        <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filter destinations by category">
+        <div className="no-scrollbar -mx-5 mb-6 flex flex-nowrap gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Filter destinations by category">
           {(['All', ...categories] as const).map((c) => (
-            <button key={c} onClick={() => pick(c)} aria-pressed={cat === c} className={`min-h-[40px] px-4 text-[13px] font-bold border transition-colors ${cat === c ? 'bg-jungle text-sand border-jungle' : 'border-jungle/20 text-jungle hover:border-jungle'}`} data-testid={`button-filter-${c.toLowerCase().replace(/\s/g, '-')}`}>
+            <button key={c} onClick={() => pick(c)} aria-pressed={cat === c} className={`min-h-[42px] shrink-0 whitespace-nowrap px-4 text-[13px] font-bold border transition-colors ${cat === c ? 'bg-jungle text-sand border-jungle' : 'border-jungle/20 text-jungle hover:border-jungle'}`} data-testid={`button-filter-${c.toLowerCase().replace(/\s/g, '-')}`}>
               {c}
             </button>
           ))}
         </div>
         <div className="grid gap-0 border border-jungle/15 bg-soft lg:grid-cols-12">
           <div className="relative lg:col-span-7">
-            <LeafletMap points={list} activeSlug={active} onSelect={setActive} className="h-[420px] w-full md:h-[620px]" />
+            <LeafletMap points={list} activeSlug={active} onSelect={setActive} className="h-[320px] w-full sm:h-[420px] md:h-[620px]" />
             <span className="chapter pointer-events-none absolute bottom-3 left-3 z-[400] bg-jungle px-3 py-2 text-sand">{list.length} places</span>
           </div>
           <div className="lg:col-span-5 flex flex-col">
@@ -242,9 +247,9 @@ export function DestinationExplorer({ showHeading = true }: { showHeading?: bool
                   <motion.img initial={{ scale: 1.12 }} animate={{ scale: 1 }} transition={{ duration: 1.4, ease: [0.2, 0.7, 0.1, 1] }} src={img(current.image)} alt={current.name} className="h-full w-full object-cover" />
                   <span className="hand absolute bottom-3 right-4 text-2xl text-sand drop-shadow">{current.caption}</span>
                 </div>
-                <div className="flex flex-1 flex-col p-6 md:p-8">
+                <div className="flex flex-1 flex-col p-5 sm:p-6 md:p-8">
                   <p className="chapter text-ember">{current.region} · {current.categories.join(' / ')}</p>
-                  <h3 className="display mt-3 text-6xl text-jungle" data-testid="text-destination-preview">{current.name}</h3>
+                  <h3 className="display mt-3 text-4xl text-jungle sm:text-6xl" data-testid="text-destination-preview">{current.name}</h3>
                   <p className="mt-3 text-jungle/75 leading-relaxed">{current.short}</p>
                   <ul className="mt-5 space-y-1.5 text-sm text-jungle/80">
                     {current.experiences.slice(0, 4).map((e) => <li key={e} className="flex gap-3"><span className="mt-2 h-px w-4 shrink-0 bg-ember" />{e}</li>)}
@@ -456,11 +461,11 @@ export function FinalCta() {
       <div className="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-charcoal/40 to-charcoal/10" />
       <div className="relative mx-auto w-full max-w-[1600px] px-5 py-24 md:px-10">
         <p data-reveal className="chapter text-sun">The last chapter is yours</p>
-        <h2 data-reveal className="display mt-6 text-[18vw] md:text-[10rem]">Ready for the<br /><span className="text-ember">road ahead?</span></h2>
-        <p data-reveal className="mt-6 max-w-md text-lg text-sand/85">Tell me what you love, and let's start planning your Sri Lankan adventure.</p>
-        <div data-reveal className="mt-10 flex flex-wrap gap-3">
-          <Magnetic><Link to="/plan-your-trip" className={btnPrimary} data-testid="button-cta-plan">Plan My Trip <ArrowRight className="h-4 w-4" /></Link></Magnetic>
-          <Magnetic><Link to="/contact" className={btnGhostLight} data-testid="button-cta-talk"><MessageCircle className="h-4 w-4" /> Talk to Chin</Link></Magnetic>
+        <h2 data-reveal className="display mt-6 text-[14vw] sm:text-[16vw] md:text-[10rem]">Ready for the<br /><span className="text-ember">road ahead?</span></h2>
+        <p data-reveal className="mt-6 max-w-md text-base sm:text-lg text-sand/85">Tell me what you love, and let's start planning your Sri Lankan adventure.</p>
+        <div data-reveal className="mt-8 sm:mt-10 flex flex-wrap gap-3">
+          <Magnetic className="w-full sm:w-auto"><Link to="/plan-your-trip" className={`${btnPrimary} w-full sm:w-auto`} data-testid="button-cta-plan">Plan My Trip <ArrowRight className="h-4 w-4" /></Link></Magnetic>
+          <Magnetic className="w-full sm:w-auto"><Link to="/contact" className={`${btnGhostLight} w-full sm:w-auto`} data-testid="button-cta-talk"><MessageCircle className="h-4 w-4" /> Talk to Chin</Link></Magnetic>
         </div>
         <RouteLine className="mt-16 h-12 w-full max-w-2xl" />
       </div>

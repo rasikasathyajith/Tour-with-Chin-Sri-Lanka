@@ -90,14 +90,14 @@
 
 @layer base {
   * { @apply border-border; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
   html.lenis, html.lenis body { height: auto; }
   .lenis.lenis-smooth { scroll-behavior: auto !important; }
   body {
     @apply font-sans antialiased;
     background: #faf9f6;
     color: #101815;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   ::selection { background: #e8733f; color: #faf9f6; }
   :focus-visible { outline: 2px solid #e8733f; outline-offset: 3px; }
@@ -168,6 +168,10 @@
 .twc-pin-num { width: 24px; height: 24px; display: grid; place-items: center; color: #faf9f6; font: 700 11px var(--font-sans); background: #e8733f; border: 2px solid #faf9f6; border-radius: 9999px; }
 .leaflet-tooltip.twc-tip { background: #10251f; color: #f4efe5; border: 0; border-radius: 2px; font: 700 11px var(--font-sans); letter-spacing: .14em; text-transform: uppercase; box-shadow: none; }
 .leaflet-tooltip.twc-tip::before { display: none; }
+
+@media (max-width: 768px) {
+  .grain::after { animation: none; opacity: 0.035; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }

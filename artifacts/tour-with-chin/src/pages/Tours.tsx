@@ -30,11 +30,11 @@ export default function Tours() {
       <section className="bg-soft py-16 md:py-24">
         <div className="mx-auto max-w-[1600px] px-5 md:px-10">
           <DemoNotice className="mb-10 max-w-3xl text-jungle">Sample routes for demonstration. Your final route and inclusions will be confirmed with Chin. Prices: request a personalised quote.</DemoNotice>
-          <div className="sticky top-[72px] z-30 -mx-5 mb-12 flex flex-wrap items-center gap-2 bg-soft/95 px-5 py-4 backdrop-blur md:mx-0 md:px-0">
+          <div className="no-scrollbar sticky top-[72px] z-30 -mx-5 mb-10 flex flex-nowrap items-center gap-2 overflow-x-auto bg-soft/95 px-5 py-3.5 backdrop-blur sm:mb-12 sm:flex-wrap md:mx-0 md:px-0">
             {filters.map((x) => (
-              <button key={x.id} onClick={() => setF(x.id)} aria-pressed={f === x.id} className={`min-h-[40px] px-4 text-[13px] font-bold border ${f === x.id ? 'bg-jungle text-sand border-jungle' : 'border-jungle/20 text-jungle hover:border-jungle'}`} data-testid={`button-tour-filter-${x.id}`}>{x.label}</button>
+              <button key={x.id} onClick={() => setF(x.id)} aria-pressed={f === x.id} className={`min-h-[42px] shrink-0 whitespace-nowrap px-4 text-[13px] font-bold border ${f === x.id ? 'bg-jungle text-sand border-jungle' : 'border-jungle/20 text-jungle hover:border-jungle'}`} data-testid={`button-tour-filter-${x.id}`}>{x.label}</button>
             ))}
-            <button onClick={() => setSavedOnly((s) => !s)} aria-pressed={savedOnly} className={`ml-auto inline-flex min-h-[40px] items-center gap-2 px-4 text-[13px] font-bold border ${savedOnly ? 'bg-ember text-soft border-ember' : 'border-jungle/20 text-jungle'}`} data-testid="button-saved-only">
+            <button onClick={() => setSavedOnly((s) => !s)} aria-pressed={savedOnly} className={`ml-auto inline-flex min-h-[42px] shrink-0 whitespace-nowrap items-center gap-2 px-4 text-[13px] font-bold border ${savedOnly ? 'bg-ember text-soft border-ember' : 'border-jungle/20 text-jungle'}`} data-testid="button-saved-only">
               <Bookmark className="h-4 w-4" /> Saved ({saved.length})
             </button>
           </div>

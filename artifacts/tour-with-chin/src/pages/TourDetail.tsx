@@ -39,10 +39,10 @@ export default function TourDetail() {
           <p className="chapter mt-8 text-sun">Tour {tour.number} · Sample itinerary</p>
           <motion.h1 initial={{ y: 50, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 1 }} className="display mt-4 text-[16vw] md:text-[9rem]" data-testid="text-tour-title">{tour.title}</motion.h1>
           <p className="editorial mt-4 max-w-2xl text-2xl md:text-3xl">{tour.tagline}</p>
-          <dl className="mt-10 flex flex-wrap gap-x-12 gap-y-4 border-t border-sand/20 pt-6">
-            <div><dt className="chapter text-sand/50">Duration</dt><dd className="display mt-1 text-3xl">{tour.duration}</dd></div>
-            <div><dt className="chapter text-sand/50">Suggested route</dt><dd className="display mt-1 text-3xl">{tour.routeLabel}</dd></div>
-            <div><dt className="chapter text-sand/50">Price</dt><dd className="display mt-1 text-3xl text-ember">Request a personalised quote</dd></div>
+          <dl className="mt-8 sm:mt-10 flex flex-wrap gap-x-8 sm:gap-x-12 gap-y-4 border-t border-sand/20 pt-6">
+            <div><dt className="chapter text-sand/50">Duration</dt><dd className="display mt-1 text-2xl sm:text-3xl">{tour.duration}</dd></div>
+            <div><dt className="chapter text-sand/50">Suggested route</dt><dd className="display mt-1 text-2xl sm:text-3xl">{tour.routeLabel}</dd></div>
+            <div><dt className="chapter text-sand/50">Price</dt><dd className="display mt-1 text-2xl sm:text-3xl text-ember">Request a personalised quote</dd></div>
           </dl>
         </div>
       </section>
@@ -59,27 +59,27 @@ export default function TourDetail() {
 
             <section className="mt-20" aria-labelledby="itinerary-heading">
               <Chapter n="02" label="Day by day" />
-              <h2 id="itinerary-heading" data-reveal className="display mt-6 text-6xl">The itinerary</h2>
-              <ol className="relative mt-10 border-l border-jungle/15 pl-8 md:pl-12">
+              <h2 id="itinerary-heading" data-reveal className="display mt-6 text-5xl sm:text-6xl">The itinerary</h2>
+              <ol className="relative mt-8 sm:mt-10 border-l border-jungle/15 pl-6 md:pl-12">
                 <motion.span className="absolute -left-px top-0 w-[2px] bg-ember" initial={false} animate={{ height: `${((open + 1) / tour.itinerary.length) * 100}%` }} transition={{ duration: 0.6 }} aria-hidden="true" />
                 {tour.itinerary.map((d, k) => {
                   const isOpen = open === k;
                   return (
                     <li key={k} className="relative pb-6">
-                      <span className={`absolute -left-[41px] top-5 h-4 w-4 rounded-full border-2 md:-left-[57px] ${k <= open ? 'border-ember bg-ember' : 'border-jungle/30 bg-soft'}`} aria-hidden="true" />
-                      <button onClick={() => setOpen(isOpen ? -1 : k)} aria-expanded={isOpen} className="flex w-full items-start gap-5 py-3 text-left" data-testid={`button-day-${k + 1}`}>
-                        <span className="display text-5xl text-ember">{pad(k + 1)}</span>
+                      <span className={`absolute -left-[33px] top-5 h-4 w-4 rounded-full border-2 md:-left-[57px] ${k <= open ? 'border-ember bg-ember' : 'border-jungle/30 bg-soft'}`} aria-hidden="true" />
+                      <button onClick={() => setOpen(isOpen ? -1 : k)} aria-expanded={isOpen} className="flex w-full items-start gap-3 sm:gap-5 py-3 text-left" data-testid={`button-day-${k + 1}`}>
+                        <span className="display text-4xl sm:text-5xl text-ember">{pad(k + 1)}</span>
                         <span className="flex-1">
                           <span className="chapter text-jungle/50">Day {k + 1} · {destBySlug(d.stop)?.name}</span>
-                          <span className="display mt-1 block text-3xl md:text-4xl">{d.title}</span>
-                          <span className="mt-1 block text-jungle/70">{d.summary}</span>
+                          <span className="display mt-1 block text-2xl sm:text-3xl md:text-4xl">{d.title}</span>
+                          <span className="mt-1 block text-sm sm:text-base text-jungle/70">{d.summary}</span>
                         </span>
-                        <ChevronDown className={`mt-3 h-5 w-5 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                        <ChevronDown className={`mt-3 h-5 w-5 shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                       </button>
                       <AnimatePresence initial={false}>
                         {isOpen && (
-                          <motion.ul initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden pl-[4.5rem]">
-                            {d.details.map((x) => <li key={x} className="flex gap-3 py-1.5 text-jungle/80"><span className="mt-3 h-px w-4 shrink-0 bg-ember" />{x}</li>)}
+                          <motion.ul initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden pl-0 sm:pl-[4.5rem]">
+                            {d.details.map((x) => <li key={x} className="flex gap-3 py-1.5 text-sm sm:text-base text-jungle/80"><span className="mt-3 h-px w-4 shrink-0 bg-ember" />{x}</li>)}
                           </motion.ul>
                         )}
                       </AnimatePresence>

@@ -78,13 +78,18 @@ export function Nav() {
               </NavLink>
             ))}
           </nav>
-          <div className="flex items-center gap-3">
-            <Magnetic className="hidden sm:inline-block">
-              <Link to="/plan-your-trip" className={`${btnPrimary} !py-2.5 !min-h-[42px]`} data-testid="button-nav-plan">
-                Plan My Trip <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </Magnetic>
-            <button onClick={() => setOpen(true)} className="lg:hidden grid h-11 w-11 place-items-center text-sand" aria-label="Open menu" data-testid="button-menu-open">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <Link to="/plan-your-trip" className="inline-flex min-h-[38px] items-center gap-1.5 bg-ember px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-soft hover:bg-[#d4622f] transition-colors sm:hidden" data-testid="button-nav-plan-mobile">
+              Plan <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+            <div className="hidden sm:block">
+              <Magnetic>
+                <Link to="/plan-your-trip" className={`${btnPrimary} !py-2.5 !min-h-[42px]`} data-testid="button-nav-plan">
+                  Plan My Trip <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </Magnetic>
+            </div>
+            <button onClick={() => setOpen(true)} className="lg:hidden grid h-11 w-11 shrink-0 place-items-center text-sand" aria-label="Open menu" data-testid="button-menu-open">
               <Menu className="h-6 w-6" />
             </button>
           </div>
@@ -112,19 +117,33 @@ export function Nav() {
                   <X className="h-5 w-5" />
                 </button>
               </div>
-              <nav className="mt-10 flex flex-col gap-1" aria-label="Mobile">
+              <nav className="mt-6 flex flex-col gap-0.5 sm:mt-10 sm:gap-1" aria-label="Mobile">
                 {[{ to: '/', label: 'Home' }, ...NAV, { to: '/plan-your-trip', label: 'Plan My Trip' }, { to: '/contact', label: 'Contact' }].map((n, i) => (
-                  <motion.div key={n.to} initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.25 + i * 0.05, duration: 0.6 }}>
-                    <Link to={n.to} className="group flex items-baseline gap-4 py-1.5">
+                  <motion.div key={n.to} initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2 + i * 0.04, duration: 0.55 }}>
+                    <Link to={n.to} className="group flex items-baseline gap-4 py-1">
                       <span className="chapter text-ember">{String(i + 1).padStart(2, '0')}</span>
-                      <span className="display text-[13vw] sm:text-7xl group-hover:text-ember transition-colors">{n.label}</span>
+                      <span className="display text-[10.5vw] sm:text-7xl group-hover:text-ember transition-colors">{n.label}</span>
                     </Link>
                   </motion.div>
                 ))}
               </nav>
-              <div className="mt-auto pt-10 flex items-end justify-between">
-                <p className="hand text-2xl text-sun">Let's find your road.</p>
-                <IslandMark className="h-24 w-auto" />
+              <div className="mt-auto pt-8 space-y-5">
+                {whatsappLink("Hello Chin! I'm interested in planning a trip to Sri Lanka.") && (
+                  <a
+                    href={whatsappLink("Hello Chin! I'm interested in planning a trip to Sri Lanka.")!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${btnPrimary} w-full justify-between`}
+                    data-testid="button-mobile-menu-whatsapp"
+                  >
+                    <span className="inline-flex items-center gap-2"><MessageCircle className="h-4 w-4" /> WhatsApp Chin ({business.whatsappNumber})</span>
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                )}
+                <div className="flex items-end justify-between">
+                  <p className="hand text-2xl text-sun">Let's find your road.</p>
+                  <IslandMark className="h-20 w-auto sm:h-24" />
+                </div>
               </div>
             </div>
           </motion.div>
@@ -270,19 +289,19 @@ export function DemoNotice({ children, className = '' }: { children: ReactNode; 
   );
 }
 
-export function PageHero({ image, chapter, title, sub, children, height = 'min-h-[78dvh]' }: { image: string; chapter: string; title: ReactNode; sub?: ReactNode; children?: ReactNode; height?: string }) {
+export function PageHero({ image, chapter, title, sub, children, height = 'min-h-[60dvh] md:min-h-[78dvh]' }: { image: string; chapter: string; title: ReactNode; sub?: ReactNode; children?: ReactNode; height?: string }) {
   return (
     <section className={`relative ${height} flex items-end overflow-hidden bg-charcoal text-sand`}>
       <div className="absolute inset-0 overflow-hidden">
         <img data-parallax="8" src={img(image)} alt="" className="absolute inset-0 h-[120%] w-full object-cover -top-[10%]" />
       </div>
       <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/45 to-charcoal/30" />
-      <div className="relative mx-auto w-full max-w-[1600px] px-5 md:px-10 pb-16 pt-32">
-        <p className="chapter text-sun mb-6">{chapter}</p>
-        <motion.h1 initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 1, ease: [0.2, 0.7, 0.1, 1] }} className="display text-[17vw] sm:text-[13vw] lg:text-[10rem] max-w-6xl">
+      <div className="relative mx-auto w-full max-w-[1600px] px-5 md:px-10 pb-10 pt-28 md:pb-16 md:pt-32">
+        <p className="chapter text-sun mb-4 md:mb-6">{chapter}</p>
+        <motion.h1 initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 1, ease: [0.2, 0.7, 0.1, 1] }} className="display text-[13.5vw] sm:text-[13vw] lg:text-[10rem] max-w-6xl">
           {title}
         </motion.h1>
-        {sub && <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4, duration: 0.8 }} className="mt-6 max-w-xl text-lg text-sand/85">{sub}</motion.div>}
+        {sub && <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4, duration: 0.8 }} className="mt-4 md:mt-6 max-w-xl text-base md:text-lg text-sand/85">{sub}</motion.div>}
         {children}
       </div>
     </section>
@@ -302,10 +321,10 @@ export function FloatingWhatsapp() {
       rel="noopener noreferrer"
       aria-label={`Contact Chin on WhatsApp at ${business.whatsappNumber}`}
       data-testid="button-floating-whatsapp"
-      className={`group fixed right-5 z-40 inline-flex items-center gap-3 border border-sand/20 bg-jungle px-4 py-3 text-sand shadow-lg transition-all duration-300 hover:border-ember hover:bg-ember hover:text-soft md:bottom-8 md:right-8 md:px-5 ${onTourDetail ? 'bottom-24 lg:bottom-8' : 'bottom-6'}`}
+      className={`group fixed right-4 z-40 inline-flex items-center gap-2.5 border border-sand/20 bg-jungle px-3.5 py-2.5 text-sand shadow-lg transition-all duration-300 hover:border-ember hover:bg-ember hover:text-soft sm:gap-3 md:bottom-8 md:right-8 md:px-5 md:py-3 ${onTourDetail ? 'bottom-[84px] lg:bottom-8' : 'bottom-5'}`}
     >
       <MessageCircle className="h-5 w-5 shrink-0 text-ember group-hover:text-soft" />
-      <span className="hidden text-xs font-bold uppercase tracking-[0.16em] sm:inline">WhatsApp Chin</span>
+      <span className="text-[11px] font-bold uppercase tracking-[0.14em] sm:text-xs sm:tracking-[0.16em]">WhatsApp<span className="hidden sm:inline"> Chin</span></span>
     </a>
   );
 }
