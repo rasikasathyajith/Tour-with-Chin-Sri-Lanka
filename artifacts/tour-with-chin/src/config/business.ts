@@ -56,7 +56,7 @@ export const business = {
     comfortFeatures: [],
   } as VehicleInformation,
 
-  agencyName: '[AGENCY NAME]',
+  agencyName: 'Rasika Tech Solutions',
   agencyWebsite: '',
 
   /** While true: sample notices shown, no real submissions, search indexing disabled. */
