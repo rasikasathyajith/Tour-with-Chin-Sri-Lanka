@@ -21,7 +21,7 @@ export function useSeo(title: string, description: string) {
     setMeta('name', 'description', description);
     setMeta('property', 'og:title', full);
     setMeta('property', 'og:description', description);
-    setMeta('name', 'robots', business.demoMode ? 'noindex, nofollow' : 'index, follow');
+    setMeta('name', 'robots', business.allowIndexing ? 'index, follow' : 'noindex, nofollow');
   }, [title, description]);
 }
 

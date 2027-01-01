@@ -59,8 +59,10 @@ export const business = {
   agencyName: 'Rasika Tech Solutions',
   agencyWebsite: '',
 
-  /** While true: sample notices shown, no real submissions, search indexing disabled. */
+  /** While true: prototype notices are shown and submissions are not sent. */
   demoMode: true,
+  /** Allow search engines to crawl and index the public website. */
+  allowIndexing: true,
 };
 
 export const isValidWhatsapp = (n: string) => /^\d{8,15}$/.test(n.replace(/[^\d]/g, '')) && n.trim() !== '';
